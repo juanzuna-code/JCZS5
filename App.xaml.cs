@@ -1,14 +1,13 @@
 ﻿using JCZS5.Repositories;
 using JCZS5.Utils;
 using Microsoft.Extensions.DependencyInjection;
-using JCZS5.V
 
 namespace JCZS5
 {
     public partial class App : Application
     {
-        public static PersonaRepository PersonaRepo {get; set; }
-        public App(PersonaRepository repo)
+        public static PersonRepository PersonaRepo {get; set; }
+        public App(PersonRepository repo)
         {
             InitializeComponent();
             PersonaRepo = repo;
@@ -16,7 +15,7 @@ namespace JCZS5
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new Vista.vPersona());
+            return new Window(new Viste.Vpersona());
         }
     }
 }

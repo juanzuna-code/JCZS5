@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="JCZS5.view.vPersona"
-             Title="vPersona">
+             x:Class="JCZS5.Viste.Vpersona"
+             Title="Vpersona">
     <VerticalStackLayout
         Padding="15"
         Margin="25">
@@ -10,38 +10,80 @@
             Text="Crud en sql: Persona"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+
         
-        <Entry 
-            x:Name="txtName"
-            Placeholder="Nombre" />
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition  />
+                <RowDefinition  />
+                <RowDefinition  />
+                <RowDefinition  />
+                <RowDefinition  />
+                <RowDefinition  />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition/>
+                <ColumnDefinition/>
             </Grid.ColumnDefinitions>
+            <Entry 
+               x:Name="txtName"
+                Placeholder="Nombre"
+                Grid.Row="0" 
+                Grid.Column="0"/>
             <Button 
                 x:Name="btnAgregar"
                 Text="Agregar Persona"
                 Clicked="btnAgregar_Clicked" 
-                Grid.Row="2" 
-                Grid.Column="0"/>
+                Grid.Row="0" 
+                Grid.Column="1"/>
             <Label x:Name="lblStatus"
                    TextColor="Red"
                    FontSize="18"
-                   Grid.Row="0"
+                   Grid.Row="1"
                    Grid.Column="0"/>
             <Button 
                 x:Name="btnlistar"
                 Text="Listar Personas"
                 Clicked="btnlistar_Clicked" 
+                Grid.Row="5" 
+                Grid.Column="1"/>
+            <Label 
+              TextColor="Red"
+               FontSize="18"
+               Grid.Row="2"
+               Grid.Column="0"/>
+            <Entry 
+                x:Name="txtId"
+                Placeholder="ID a eliminar"
+                Keyboard="Numeric"
                 Grid.Row="2" 
                 Grid.Column="0"/>
-            <CollectionView x:Name="Listar Personas"
+            <Button 
+                x:Name="btnEliminar"
+                Text="Eliminar por ID"
+                Clicked="btnEliminar_Clicked" 
+                Grid.Row="2" 
+                Grid.Column="1"/>
+            
+            <Entry 
+                x:Name="txtIdActualizar"
+                Placeholder="ID a actualizar"
+                Keyboard="Numeric"
+                Grid.Row="3" 
+                Grid.Column="0"/>
+            <Entry 
+                x:Name="txtNuevoNombre"
+                Placeholder="Nuevo Nombre"
+                Grid.Row="4"
+                Grid.Column="0"/>
+            <Button 
+                x:Name="btnActualizar"
+                Text="Actualizar Persona"
+                Clicked="btnActualizar_Clicked"
+                Grid.Row="3"
+                Grid.Column="1"/>
+        </Grid>
+        <CollectionView x:Name="listaPersonas"
                             Grid.Row="3"
                             Grid.Column="0">
                 <CollectionView.ItemTemplate>
@@ -57,14 +99,13 @@
                             <Label Text="{Binding Id}"
                                    Grid.Row="0"
                                    Grid.Column="0"/>
-                            <Label Text="{Binding Name}"
+                            <Label Text="{Binding Nombre}"
                                    Grid.Row="0"
                                    Grid.Column="1"/>
+                        </Grid>
+                    </DataTemplate>
                 </CollectionView.ItemTemplate>
 
-
-
-        </Grid>
-
+            </CollectionView>
     </VerticalStackLayout>
 </ContentPage>
